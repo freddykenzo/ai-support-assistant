@@ -1,0 +1,49 @@
+# Maven build output
+target/
+
+# Java artifacts
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+replay_pid*
+
+# Test and coverage output
+.jacoco/
+jacoco.exec
+*.exec
+surefire-reports/
+failsafe-reports/
+
+# Spring Boot local configuration and secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+application-*.local.properties
+application-*.local.yml
+
+# Logs
+logs/
+*.log
+
+# IDE and editor files
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
