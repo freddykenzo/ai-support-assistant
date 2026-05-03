@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RagConfig.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ai-support-assistant</a> &gt; <a href="index.source.html" class="el_package">freddy.sop.supportassistant.config</a> &gt; <span class="el_source">RagConfig.java</span></div><h1>RagConfig.java</h1><pre class="source lang-java linenums">package freddy.sop.supportassistant.config;
+
+import dev.langchain4j.data.document.Document;
+import dev.langchain4j.data.document.DocumentSplitter;
+import dev.langchain4j.data.document.loader.ClassPathDocumentLoader;
+import dev.langchain4j.data.document.splitter.DocumentSplitters;
+import dev.langchain4j.data.segment.TextSegment;
+import dev.langchain4j.model.embedding.EmbeddingModel;
+import dev.langchain4j.model.openai.OpenAiEmbeddingModel;
+import dev.langchain4j.rag.content.retriever.ContentRetriever;
+import dev.langchain4j.rag.content.retriever.EmbeddingStoreContentRetriever;
+import dev.langchain4j.store.embedding.EmbeddingStore;
+import dev.langchain4j.store.embedding.EmbeddingStoreIngestor;
+import dev.langchain4j.store.embedding.inmemory.InMemoryEmbeddingStore;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+<span class="fc" id="L20">public class RagConfig {</span>
+
+    @Bean
+    EmbeddingModel embeddingModel(
+            OpenAiProperties properties,
+            @Value(&quot;${rag.embedding.model:text-embedding-3-small}&quot;) String modelName
+    ) {
+<span class="nc" id="L27">        OpenAiEmbeddingModel.OpenAiEmbeddingModelBuilder builder = OpenAiEmbeddingModel.builder()</span>
+<span class="nc" id="L28">                .apiKey(properties.apiKeyOrThrow())</span>
+<span class="nc" id="L29">                .modelName(modelName);</span>
+
+<span class="nc bnc" id="L31" title="All 2 branches missed.">        if (properties.maxRetries() != null) {</span>
+<span class="nc" id="L32">            builder.maxRetries(properties.maxRetries());</span>
+        }
+
+<span class="nc" id="L35">        return builder.build();</span>
+    }
+
+    @Bean
+    EmbeddingStore&lt;TextSegment&gt; embeddingStore(
+            EmbeddingModel embeddingModel,
+            @Value(&quot;${rag.document-path:docs/faq.txt}&quot;) String documentPath,
+            @Value(&quot;${rag.chunk.max-segment-size:500}&quot;) int maxSegmentSize,
+            @Value(&quot;${rag.chunk.overlap:50}&quot;) int overlap
+    ) {
+<span class="fc" id="L45">        Document document = ClassPathDocumentLoader.loadDocument(documentPath);</span>
+<span class="fc" id="L46">        DocumentSplitter splitter = DocumentSplitters.recursive(maxSegmentSize, overlap);</span>
+<span class="fc" id="L47">        EmbeddingStore&lt;TextSegment&gt; embeddingStore = new InMemoryEmbeddingStore&lt;&gt;();</span>
+
+<span class="fc" id="L49">        EmbeddingStoreIngestor.builder()</span>
+<span class="fc" id="L50">                .documentSplitter(splitter)</span>
+<span class="fc" id="L51">                .embeddingModel(embeddingModel)</span>
+<span class="fc" id="L52">                .embeddingStore(embeddingStore)</span>
+<span class="fc" id="L53">                .build()</span>
+<span class="fc" id="L54">                .ingest(document);</span>
+
+<span class="fc" id="L56">        System.out.println(&quot;Document ingested into embedding store&quot;);</span>
+
+<span class="fc" id="L58">        return embeddingStore;</span>
+    }
+
+    @Bean
+    ContentRetriever contentRetriever(
+            EmbeddingStore&lt;TextSegment&gt; embeddingStore,
+            EmbeddingModel embeddingModel,
+            @Value(&quot;${rag.retriever.max-results:3}&quot;) int maxResults,
+            @Value(&quot;${rag.retriever.min-score:0.6}&quot;) double minScore
+    ) {
+<span class="fc" id="L68">        System.out.println(&quot;Creating ContentRetriever with maxResults=&quot; + maxResults + &quot; and minScore=&quot; + minScore);</span>
+<span class="fc" id="L69">        return EmbeddingStoreContentRetriever.builder()</span>
+<span class="fc" id="L70">                .embeddingStore(embeddingStore)</span>
+<span class="fc" id="L71">                .embeddingModel(embeddingModel)</span>
+<span class="fc" id="L72">                .maxResults(maxResults)</span>
+<span class="fc" id="L73">                .minScore(minScore)</span>
+<span class="fc" id="L74">                .build();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

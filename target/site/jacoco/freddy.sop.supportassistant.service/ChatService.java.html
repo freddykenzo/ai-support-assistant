@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ChatService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ai-support-assistant</a> &gt; <a href="index.source.html" class="el_package">freddy.sop.supportassistant.service</a> &gt; <span class="el_source">ChatService.java</span></div><h1>ChatService.java</h1><pre class="source lang-java linenums">package freddy.sop.supportassistant.service;
+
+import dev.langchain4j.rag.content.Content;
+import dev.langchain4j.rag.content.retriever.ContentRetriever;
+import dev.langchain4j.rag.query.Query;
+import freddy.sop.supportassistant.domain.ChatContext;
+import freddy.sop.supportassistant.domain.ChatMessage;
+import freddy.sop.supportassistant.llm.LlmService;
+import freddy.sop.supportassistant.memory.MemoryService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
+@RequiredArgsConstructor
+public class ChatService {
+
+    private final ContentRetriever contentRetriever;
+    private final MemoryService memoryService;
+    private final LlmService llmService;
+
+    public String ask(String question) {
+<span class="fc" id="L25">        String retrievedContext = retrieveContext(question);</span>
+<span class="fc" id="L26">        List&lt;ChatMessage&gt; history = memoryService.getConversationHistory();</span>
+<span class="fc" id="L27">        ChatContext context = new ChatContext(question, history, retrievedContext);</span>
+
+<span class="fc" id="L29">        String answer = llmService.generateAnswer(context);</span>
+<span class="fc" id="L30">        memoryService.rememberTurn(question, answer);</span>
+
+<span class="fc" id="L32">        return answer;</span>
+    }
+
+    private String retrieveContext(String question) {
+<span class="fc" id="L36">        return contentRetriever.retrieve(Query.from(question)).stream()</span>
+<span class="fc" id="L37">                .map(Content::textSegment)</span>
+<span class="fc" id="L38">                .map(textSegment -&gt; textSegment.text())</span>
+<span class="fc" id="L39">                .filter(ChatService::hasText)</span>
+<span class="fc" id="L40">                .collect(Collectors.joining(System.lineSeparator() + System.lineSeparator()));</span>
+    }
+
+    private static boolean hasText(String value) {
+<span class="pc bpc" id="L44" title="2 of 4 branches missed.">        return value != null &amp;&amp; !value.isBlank();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

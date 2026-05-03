@@ -1,0 +1,10 @@
+/Users/freddysop/Projects/ai-support-assistant/src/test/java/freddy/sop/supportassistant/config/ChatMemoryConfigTest.java
+/Users/freddysop/Projects/ai-support-assistant/src/test/java/freddy/sop/supportassistant/config/ChatMemoryPropertiesTest.java
+/Users/freddysop/Projects/ai-support-assistant/src/test/java/freddy/sop/supportassistant/config/OpenAiConfigTest.java
+/Users/freddysop/Projects/ai-support-assistant/src/test/java/freddy/sop/supportassistant/config/OpenAiPropertiesTest.java
+/Users/freddysop/Projects/ai-support-assistant/src/test/java/freddy/sop/supportassistant/config/RagConfigTest.java
+/Users/freddysop/Projects/ai-support-assistant/src/test/java/freddy/sop/supportassistant/controller/ChatControllerIntegrationTest.java
+/Users/freddysop/Projects/ai-support-assistant/src/test/java/freddy/sop/supportassistant/llm/OpenAiLlmServiceTest.java
+/Users/freddysop/Projects/ai-support-assistant/src/test/java/freddy/sop/supportassistant/memory/InMemoryMemoryServiceTest.java
+/Users/freddysop/Projects/ai-support-assistant/src/test/java/freddy/sop/supportassistant/service/ChatServiceTest.java
+/Users/freddysop/Projects/ai-support-assistant/src/test/java/freddy/sop/supportassistant/tool/SupportToolsTest.java

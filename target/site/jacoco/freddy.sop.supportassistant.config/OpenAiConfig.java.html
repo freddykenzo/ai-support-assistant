@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>OpenAiConfig.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ai-support-assistant</a> &gt; <a href="index.source.html" class="el_package">freddy.sop.supportassistant.config</a> &gt; <span class="el_source">OpenAiConfig.java</span></div><h1>OpenAiConfig.java</h1><pre class="source lang-java linenums">package freddy.sop.supportassistant.config;
+
+import dev.langchain4j.model.chat.ChatModel;
+import dev.langchain4j.model.openai.OpenAiChatModel;
+import dev.langchain4j.service.AiServices;
+import freddy.sop.supportassistant.llm.SupportAssistantAiService;
+import freddy.sop.supportassistant.tool.SupportTools;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+@EnableConfigurationProperties(OpenAiProperties.class)
+<span class="fc" id="L14">public class OpenAiConfig {</span>
+
+    @Bean
+    ChatModel chatModel(OpenAiProperties properties) {
+<span class="fc" id="L18">        OpenAiChatModel.OpenAiChatModelBuilder builder = OpenAiChatModel.builder()</span>
+<span class="fc" id="L19">                .apiKey(properties.apiKeyOrThrow())</span>
+<span class="fc" id="L20">                .modelName(properties.modelOrDefault());</span>
+
+<span class="fc bfc" id="L22" title="All 2 branches covered.">        if (properties.temperature() != null) {</span>
+<span class="fc" id="L23">            builder.temperature(properties.temperature());</span>
+        }
+
+<span class="fc bfc" id="L26" title="All 2 branches covered.">        if (properties.maxRetries() != null) {</span>
+<span class="fc" id="L27">            builder.maxRetries(properties.maxRetries());</span>
+        }
+
+<span class="fc" id="L30">        return builder.build();</span>
+    }
+
+    @Bean
+    SupportAssistantAiService supportAssistantAiService(ChatModel chatModel, SupportTools supportTools) {
+<span class="fc" id="L35">        return AiServices.builder(SupportAssistantAiService.class)</span>
+<span class="fc" id="L36">                .chatModel(chatModel)</span>
+<span class="fc" id="L37">                .tools(supportTools)</span>
+<span class="fc" id="L38">                .build();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

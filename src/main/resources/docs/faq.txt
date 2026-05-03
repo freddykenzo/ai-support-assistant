@@ -1,0 +1,18 @@
+To reset your password, click on the "Forgot Password" link on the login page. You will be prompted to enter your email address associated with your account. An email will be sent to you with instructions on how to reset your password.
+
+If you are experiencing issues with the application, please try the following troubleshooting steps:
+
+1. Clear your browser cache and cookies.
+2. Ensure that you are using the latest version of your web browser.
+3. Disable any browser extensions that may be interfering with the application.
+4. Try accessing the application from a different browser or device.
+
+If you continue to experience issues, please contact our support team at support@example.com.
+
+For information on how to use specific features of the application, please refer to our user guide available on our website. You can also find video tutorials and FAQs in the support section of our website.
+
+If you have any other questions or need further assistance, please do not hesitate to reach out to our support team. We are here to help!
+
+To update your email address, go to your account settings and click on the "Edit" button next to your email address. Enter your new email address and save the changes. You may be required to verify your new email address by clicking on a verification link sent to your new email.
+
+To delete your account, please contact our support team at support@example.com.

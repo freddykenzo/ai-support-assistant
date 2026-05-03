@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SupportTools.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ai-support-assistant</a> &gt; <a href="index.source.html" class="el_package">freddy.sop.supportassistant.tool</a> &gt; <span class="el_source">SupportTools.java</span></div><h1>SupportTools.java</h1><pre class="source lang-java linenums">package freddy.sop.supportassistant.tool;
+
+import dev.langchain4j.agent.tool.P;
+import dev.langchain4j.agent.tool.Tool;
+import dev.langchain4j.rag.content.Content;
+import dev.langchain4j.rag.content.retriever.ContentRetriever;
+import dev.langchain4j.rag.query.Query;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+
+import java.util.UUID;
+import java.util.stream.Collectors;
+
+@Component
+@RequiredArgsConstructor
+public class SupportTools {
+
+    private final ContentRetriever contentRetriever;
+
+    @Tool(&quot;Retrieves relevant FAQ entries for a customer support question&quot;)
+    public String getFaqAnswer(
+            @P(&quot;The customer's support question&quot;) String question
+    ) {
+<span class="fc" id="L24">        System.out.println(&quot;Using getFaqAnswer tool&quot;);</span>
+<span class="fc" id="L25">        String answer = contentRetriever.retrieve(Query.from(question)).stream()</span>
+<span class="fc" id="L26">                .map(Content::textSegment)</span>
+<span class="fc" id="L27">                .map(textSegment -&gt; textSegment.text())</span>
+<span class="fc" id="L28">                .filter(SupportTools::hasText)</span>
+<span class="fc" id="L29">                .collect(Collectors.joining(System.lineSeparator() + System.lineSeparator()));</span>
+
+<span class="fc bfc" id="L31" title="All 2 branches covered.">        if (!hasText(answer)) {</span>
+<span class="fc" id="L32">            return &quot;No matching FAQ entry was found.&quot;;</span>
+        }
+
+<span class="fc" id="L35">        return answer;</span>
+    }
+
+    @Tool(&quot;Creates a support ticket for an issue that cannot be resolved immediately&quot;)
+    public String createSupportTicket(
+            @P(&quot;A clear summary of the customer's issue&quot;) String issue
+    ) {
+<span class="fc" id="L42">        System.out.println(&quot;Using createSupportTicket tool&quot;);</span>
+<span class="fc" id="L43">        String ticketId = &quot;SUP-&quot; + UUID.randomUUID().toString().substring(0, 8).toUpperCase();</span>
+<span class="fc" id="L44">        return &quot;Created support ticket &quot; + ticketId + &quot; for issue: &quot; + issue;</span>
+    }
+
+    private static boolean hasText(String value) {
+<span class="pc bpc" id="L48" title="1 of 4 branches missed.">        return value != null &amp;&amp; !value.isBlank();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
